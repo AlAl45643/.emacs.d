@@ -1,4 +1,4 @@
-;;; rules
+;;; rules  -*- lexical-binding: t; -*-
 ;;;; package rules
 ;;;;; guiding values
 ;; 1. Modularity decreases development costs by limiting complexity.
@@ -510,6 +510,7 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
     (unless evil-move-beyond-eol
       (evil-move-cursor-back t)))
   (advice-add 'evil-end-of-visual-line :override #'my-evil-end-of-visual-line)
+  (evil-set-initial-state 'minibuffer-mode 'insert)
   :general-config
   ('normal
    "=" (general-key-dispatch 'evil-indent
@@ -791,7 +792,7 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
   :ensure t
   :mode ("\\.org\\'" . org-mode)
   :hook
-  (org-agenda-mode . (lambda () (run-at-time "5 minutes" "5 minutes" #'my-org-update-agenda)))
+  (org-agenda-mode . (lambda () (run-at-time "300" 300 #'my-org-update-agenda)))
   (org-agenda-finalize . my-org-agenda-to-appt)
   (org-metaleft-final . (lambda () (interactive) (call-interactively #'paredit-backward-up) t))
   (org-metaright-final . (lambda () (interactive) (call-interactively #'paredit-forward-down) t))
@@ -2819,7 +2820,8 @@ eshell."
    highlight-nonselected-windows nil
    inhibit-message-regexps '("No highlights or annotations found for" "Saving file" "Wrote" "Quit" "Undo" "Using try-expand-dabbrev" "Quit" "Mark saved where search started")
    mode-line-percent-position nil
-   auth-sources '("~/.authinfo.gpg"))
+   auth-sources '("~/.authinfo.gpg")
+   browse-url-handlers '(("\\`https://" . ignore)))
   (setq-default
    truncate-lines t
    bidi-display-reordering 'left-to-right
