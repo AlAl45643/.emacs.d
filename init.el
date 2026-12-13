@@ -792,7 +792,7 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
   :ensure t
   :mode ("\\.org\\'" . org-mode)
   :hook
-  (org-agenda-mode . (lambda () (run-at-time "300" 300 #'my-org-update-agenda)))
+  (after-init . (lambda () (run-at-time 300 300 #'my-org-update-agenda)))
   (org-agenda-finalize . my-org-agenda-to-appt)
   (org-metaleft-final . (lambda () (interactive) (call-interactively #'paredit-backward-up) t))
   (org-metaright-final . (lambda () (interactive) (call-interactively #'paredit-forward-down) t))
@@ -2682,7 +2682,7 @@ sibling nodes at this level."
    eshell-prefer-lisp-functions t
    ;; password-cache 5
    password-cache-expiry 3600
-   eshell-modules-list '(eshell-alias eshell-banner eshell-basic eshell-cmpl eshell-dirs
+   eshell-modules-list '(eshell-tramp eshell-alias eshell-banner eshell-basic eshell-cmpl eshell-dirs
                                       eshell-extpipe eshell-glob eshell-hist eshell-ls
                                       eshell-pred eshell-prompt eshell-script eshell-term
                                       eshell-unix ;; eshell-elecslash
