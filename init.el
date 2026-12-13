@@ -788,6 +788,13 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
         (call-interactively #'evil-scroll-line-to-top))
     nil))
 
+(defun my-org-noter-goto-page (input)
+  "Open org-noter at a specified page."
+  (let* ((window (org-noter--get-doc-window))
+         (page (string-to-number input)))
+    (with-selected-window window
+      (pdf-view-goto-page page))))
+
 (use-package org
   :ensure t
   :mode ("\\.org\\'" . org-mode)
@@ -875,8 +882,10 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
    '(("o" "Structural Reading" entry (here)
       "* What type of book is this, practical or theoretical, and what subject that already contains other books does this one belong in?\n* What is the unity of this book in a single sentence?\n* How are the major parts of this book outlined and organized into a whole? \n** The first part is about \n*** The first section considers \n**** The first point is \n** The second part is about \n** The third part is about \n* What problems is the author trying to solve?" :immediate-finish t)
      ("n" "Note" entry (file "notes.org") "* %? %^g\n%t" :jump-to-captured t)
-     ("e" "Emacs Config" entry (file+headline "TODO.org" "Emacs Configuration") "* TODO %?\n")))
+     ("e" "Emacs Config" entry (file+headline "TODO.org" "Emacs Configuration") "* TODO %?\n"))
+   org-agenda-include-diary t)
   :config
+  (org-link-set-parameters "noter" :follow #'my-org-noter-goto-page)
   (org-babel-do-load-languages 'org-babel-load-languages '((plantuml . t)
                                                            (dot . t)
                                                            (python . t)
