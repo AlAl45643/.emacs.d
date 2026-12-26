@@ -739,7 +739,7 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
 (defun my-org-shift-match-timestamps (match hour min)
   "Shift timestamps that match `match' time by `hour' hours and `min' minutes."
   (interactive "sMatch: \nnHours: \nnMins: ")
-  (with-current-buffer "TODO.org"
+  (with-current-buffer "TODO.org.gpg"
     (goto-char 0)
     (while-let
         ((timestamp-pos (ignore-errors (re-search-forward (org-re-timestamp 'active))))
@@ -759,7 +759,7 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
 (defun my-org-shift-scheduled-timestamps (hour min)
   "Shift scheduled timestamps by `hour' hours and `min' minutes."
   (interactive "nHour: \nnMins: ")
-  (with-current-buffer "TODO.org"
+  (with-current-buffer "TODO.org.gpg"
     (goto-char 0)
     (while-let
         ((timestamp-pos (ignore-errors (re-search-forward (org-re-timestamp 'scheduled))))
@@ -863,7 +863,7 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
    org-habit-today-glyph ?○
    org-habit-completed-glyph ?●
    org-log-into-drawer t
-   org-agenda-files '("~/org/TODO.org")
+   org-agenda-files '("~/org/TODO.org.gpg")
    org-preview-latex-process-alist '((dvipng :programs ("docker")  :description "dvi > png"
                                              :message
                                              "you need to install the programs: docker."
@@ -874,15 +874,15 @@ If COUNT is given, move COUNT - 1 screen lines downward first."
                                              :transparent-image-converter
                                              ("docker exec latex dvipng -D %D -T tight -bg Transparent /workdir/%b.dvi && docker cp latex:/workdir/%b1.png %O"
                                               )))
-   org-latex-packages-alist '(("" "cancel" t ("pdflatex")))
+   org-latex-packages-alist '(("" "cancel" t ("pdflatex")) ("" "cancel" t ("amsmath")))
    org-imenu-depth 1
    org-indirect-buffer-display 'current-window
    org-columns-summary-types `((":todo" org-columns--summary-sum-times ,(lambda (property) (my-org--collect-todo-state property "TODO"))))
    org-capture-templates
    '(("o" "Structural Reading" entry (here)
       "* What type of book is this, practical or theoretical, and what subject that already contains other books does this one belong in?\n* What is the unity of this book in a single sentence?\n* How are the major parts of this book outlined and organized into a whole? \n** The first part is about \n*** The first section considers \n**** The first point is \n** The second part is about \n** The third part is about \n* What problems is the author trying to solve?" :immediate-finish t)
-     ("n" "Note" entry (file "notes.org") "* %? %^g\n%t" :jump-to-captured t)
-     ("e" "Emacs Config" entry (file+headline "TODO.org" "Emacs Configuration") "* TODO %?\n"))
+     ("n" "Note" entry (file "notes.org.gpg") "* %? %^g\n%t" :jump-to-captured t)
+     ("e" "Emacs Config" entry (file+headline "TODO.org.gpg" "Emacs Configuration") "* TODO %?\n"))
    org-agenda-include-diary t)
   :config
   (org-link-set-parameters "noter" :follow #'my-org-noter-goto-page)
@@ -2317,7 +2317,7 @@ sibling nodes at this level."
                                    ((:theme . doric-siren)
                                     (:font "JetBrains Mono 10")
                                     (:modes sql-mode)))
-   per-buffer-theme-ignored-buffernames-regex '("*[Mm]ini" "*helpful" "*info*" "magit" "COMMIT" "vterm" "notes.org" "*devdocs*" "*Async Shell Command" "Calc" "*persisted eldoc*" "docker" "sldb" "slime" "*Messages*" "*Ibuffer*" "*Help*" ".pdf" "*SQL:" "*compilation*" "*eshell*" "*MDN CSS*"))
+   per-buffer-theme-ignored-buffernames-regex '("*[Mm]ini" "*helpful" "*info*" "magit" "COMMIT" "vterm" "notes.org.gpg" "*devdocs*" "*Async Shell Command" "Calc" "*persisted eldoc*" "docker" "sldb" "slime" "*Messages*" "*Ibuffer*" "*Help*" ".pdf" "*SQL:" "*compilation*" "*eshell*" "*MDN CSS*"))
   (per-buffer-theme-mode 1)
   )
 
@@ -2819,7 +2819,7 @@ eshell."
    read-extended-command-predicate #'command-completion-default-include-p
    minibuffer-prompt-properties
    '(read-only t cursor-intangible t face minibuffer-prompt)
-   auto-save-visited-interval 1
+   auto-save-visited-interval 2
    inhibit-splash-screen 1
    shift-select-mode nil
    async-shell-command-buffer 'rename-buffer
